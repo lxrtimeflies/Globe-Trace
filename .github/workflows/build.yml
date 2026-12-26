@@ -12,8 +12,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: unzip -q *.zip && cd GlobeTrace-v03 && gradle :app:assembleDebug --stacktrace
+      - run: |
+          unzip -q *.zip -d src
+          cd "$(dirname "$(find src -name settings.gradle | head -n 1)")"
+          gradle :app:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: GlobeTrace-apk
-          path: GlobeTrace-v03/app/build/outputs/apk/debug/*.apk
+          path: src/**/outputs/apk/debug/*.apk
